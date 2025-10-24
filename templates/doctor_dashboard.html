@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Doctor Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 p-6">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+
+        <div class="mt-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold mb-4">Welcome, Dr. {{ current_user.email }}</h1>
+            <a href="{{ url_for('logout') }}" class="text-gray-600 hover:text-gray-900">Logout</a>
+        </div>
+
+        <!-- Manual Send Reminders Button -->
+        <form method="POST" action="{{ url_for('manual_send_reminders') }}" 
+              onsubmit="return confirm('Send reminder emails for upcoming appointments?');" class="mb-6">
+            <button type="submit" 
+                    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                Send Reminders Now
+            </button>
+        </form>
+
+        <h2 class="text-xl font-semibold mb-3">Upcoming Appointments</h2>
+
+        {% if appointments %}
+            <table class="min-w-full bg-white border border-gray-200">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700">
+                        <th class="py-2 px-4 border-b">Patient Name</th>
+                        <th class="py-2 px-4 border-b">Patient Email</th>
+                        <th class="py-2 px-4 border-b">Appointment Time</th>
+                        <th class="py-2 px-4 border-b">Status</th>
+                        <th class="py-2 px-4 border-b">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                        <tr class="text-center border-b">
+                            <td class="py-2 px-4">{{ appt.patient_name }}</td>
+                            <td class="py-2 px-4">{{ appt.patient_email }}</td>
+                            <td class="py-2 px-4">{{ appt.appointment_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td class="py-2 px-4">{{ appt.status }}</td>
+                            <td class="py-2 px-4">
+                                {% if appt.status == 'Booked' %}
+                                    <a href="{{ url_for('cancel_appointment', appt_id=appt.id) }}" 
+                                       class="text-red-600 hover:underline"
+                                       onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                                       Cancel
+                                    </a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No appointments scheduled.</p>
+        {% endif %}
+
+       
+    </div>
+
+</body>
+</html>

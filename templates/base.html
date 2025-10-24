@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Clinic Booking{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow p-4 mb-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{{ url_for('index') }}" class="font-bold text-xl">Clinic</a>
+            <div>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_doctor %}
+                    <a href="{{ url_for('doctor_dashboard') }}" class="mr-4 text-blue-600">Dashboard</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="text-red-600">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="mr-4 text-blue-600">Login</a>
+                    <a href="{{ url_for('signup') }}" class="text-green-600">Signup</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto px-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-4">
+                {% for category, msg in messages %}
+                    <div class="p-3 rounded mb-2
+                        {% if category == 'error' %}bg-red-200 text-red-800
+                        {% elif category == 'success' %}bg-green-200 text-green-800
+                        {% else %}bg-blue-200 text-blue-800{% endif %}">
+                        {{ msg }}
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

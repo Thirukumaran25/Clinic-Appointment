@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Book with {{ doctor.email }}{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6">Book with Dr. {{ doctor.email }}</h1>
+<form method="POST" class="max-w-md bg-white p-6 rounded shadow">
+    <label class="block mb-2 font-semibold" for="patient_name">Your Name</label>
+    <input id="patient_name" name="patient_name" required class="w-full mb-4 p-2 border rounded" />
+    
+    <label class="block mb-2 font-semibold" for="patient_email">Your Email</label>
+    <input id="patient_email" name="patient_email" type="email" required class="w-full mb-4 p-2 border rounded" />
+
+    <label class="block mb-2 font-semibold" for="appointment_time">Appointment Time</label>
+    <input id="appointment_time" name="appointment_time" type="datetime-local" required class="w-full mb-4 p-2 border rounded" />
+
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Book Appointment</button>
+</form>
+{% endblock %}

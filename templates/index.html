@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6">Book an Appointment</h1>
+<ul class="space-y-4">
+    {% for doctor in doctors %}
+    <li class="p-4 bg-white rounded shadow hover:shadow-lg">
+        <div class="flex justify-between items-center">
+            <div>
+                <h2 class="text-xl font-bold">{{ doctor.email }}</h2>
+                <p>Doctor ID: {{ doctor.id }}</p>
+            </div>
+            <a href="{{ url_for('book', doctor_id=doctor.id) }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Slot</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
